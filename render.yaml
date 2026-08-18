@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: deep-link-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: WEBHOOK_BASE_URL
+        sync: false
+      - key: WEBHOOK_PATH
+        value: /webhook
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: DB_FILE_PATH
+        value: /var/data/db.json
+    # برای اینکه data/db.json واقعاً بین ری‌دیپلوی‌ها باقی بماند، باید
+    # یک Persistent Disk وصل کنید (نیازمند پلن Starter به بالا، نه Free).
+    # بعد از اضافه‌کردن، بخش زیر را از حالت کامنت خارج کنید:
+    # disk:
+    #   name: deep-link-bot-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
